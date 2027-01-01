@@ -18,6 +18,7 @@
                 {% endfor %}{% endfor %}
 
                 <div class="text-center mb-3">
+                    <div id="icono" class="mx-auto mb-2 border border-3 border-warning rounded" style="width: 110px; font-size: 4rem;">🖼️</div>
                     <img id="vista" class="img-thumbnail d-none mb-2" style="max-height: 150px;" alt="Vista previa">
                     <br>
                     <label class="btn btn-success btn-sm" for="{{ form.imagen.id_for_label }}">- Buscar -</label>
@@ -51,7 +52,7 @@
                 <tbody>
                     {% for p in productos %}
                     <tr>
-                        <td><button type="button" class="btn btn-info btn-sm text-white">Vender</button></td>
+                        <td><button type="button" class="btn btn-info btn-sm text-white" data-bs-toggle="modal" data-bs-target="#modalVenta" data-url="{% url 'vender' p.id %}" data-nombre="{{ p.nombre }}" data-precio="{{ p.precio }}">Vender</button></td>
                         <td>{{ p.nombre }}</td>
                         <td>{{ p.descripcion }}</td>
                         <td>{{ p.marca }}</td>
@@ -67,12 +68,37 @@
     </div>
 </div>
 
+<div class="modal fade" id="modalVenta" tabindex="-1">
+    <div class="modal-dialog">
+        <form method="post" class="modal-content" id="formVenta">
+            {% csrf_token %}
+            <div class="modal-header">
+                <h5 class="modal-title">Confirmar venta</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="textoVenta"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button class="btn btn-primary">Confirmar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <script>
+    document.getElementById('modalVenta').addEventListener('show.bs.modal', function (e) {
+        const boton = e.relatedTarget;
+        document.getElementById('formVenta').action = boton.dataset.url;
+        document.getElementById('textoVenta').textContent =
+            '¿Vender ' + boton.dataset.nombre + ' por $' + boton.dataset.precio + '?';
+    });
+
     document.getElementById('{{ form.imagen.id_for_label }}').addEventListener('change', function () {
         const vista = document.getElementById('vista');
         if (this.files[0]) {
             vista.src = URL.createObjectURL(this.files[0]);
             vista.classList.remove('d-none');
+            document.getElementById('icono').classList.add('d-none');
         }
     });
 </script>
