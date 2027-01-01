@@ -12,4 +12,4 @@
 - El botón Vender abre el aviso de confirmación.
 - Cancelar cierra el aviso sin registrar la venta.
 - Confirmar registra la venta en la base de datos.
-- Observación de la prueba 2 icono faltante.
+- Observación de la prueba 2 icono faltante: corregida.
