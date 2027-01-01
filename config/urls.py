@@ -8,6 +8,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.inicio, name='inicio'),
     path('login/', auth_views.LoginView.as_view(template_name='tienda/login.html'), name='login'),
+    path('vender/<int:producto_id>/', views.vender, name='vender'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
 ]
 
