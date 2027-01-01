@@ -1,0 +1,10 @@
+{% extends 'tienda/base.html' %}
+{% block contenido %}
+<nav class="navbar bg-white border-bottom px-3">
+    <span class="navbar-brand">Punto de venta - [ abarrotes ]</span>
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button class="btn btn-outline-secondary btn-sm">Cerrar sesión ({{ user.username }})</button>
+    </form>
+</nav>
+{% endblock %}
