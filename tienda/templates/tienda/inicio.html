@@ -7,4 +7,73 @@
         <button class="btn btn-outline-secondary btn-sm">Cerrar sesión ({{ user.username }})</button>
     </form>
 </nav>
+<div class="container-fluid mt-3">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <h6>- DATOS DEL PRODUCTO -</h6>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {% for campo in form %}{% for error in campo.errors %}
+                    <div class="alert alert-danger py-1">{{ campo.label }}: {{ error }}</div>
+                {% endfor %}{% endfor %}
+
+                <div class="text-center mb-3">
+                    <img id="vista" class="img-thumbnail d-none mb-2" style="max-height: 150px;" alt="Vista previa">
+                    <br>
+                    <label class="btn btn-success btn-sm" for="{{ form.imagen.id_for_label }}">- Buscar -</label>
+                    {{ form.imagen }}
+                </div>
+
+                <label class="form-label">Nombre</label>
+                {{ form.nombre }}
+                <label class="form-label mt-2">Descripción</label>
+                {{ form.descripcion }}
+                <label class="form-label mt-2">Marca</label>
+                {{ form.marca }}
+                <label class="form-label mt-2">Precio</label>
+                <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    {{ form.precio }}
+                </div>
+                <button class="btn btn-primary w-100 mt-3">- REGISTRAR PRODUCTO -</button>
+            </form>
+        </div>
+
+        <div class="col-md-8">
+            <table class="table table-bordered bg-white text-center align-middle">
+                <thead>
+                    <tr><th colspan="6">PRODUCTOS REGISTRADOS</th></tr>
+                    <tr>
+                        <th>VENDER</th><th>PRODUCTO</th><th>DESCRIPCIÓN</th>
+                        <th>MARCA</th><th>PRECIO</th><th>IMAGEN</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in productos %}
+                    <tr>
+                        <td><button type="button" class="btn btn-info btn-sm text-white">Vender</button></td>
+                        <td>{{ p.nombre }}</td>
+                        <td>{{ p.descripcion }}</td>
+                        <td>{{ p.marca }}</td>
+                        <td>${{ p.precio }}</td>
+                        <td><img src="{{ p.imagen.url }}" alt="{{ p.nombre }}" style="max-height: 60px;"></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="6">Sin productos registrados.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('{{ form.imagen.id_for_label }}').addEventListener('change', function () {
+        const vista = document.getElementById('vista');
+        if (this.files[0]) {
+            vista.src = URL.createObjectURL(this.files[0]);
+            vista.classList.remove('d-none');
+        }
+    });
+</script>
 {% endblock %}
